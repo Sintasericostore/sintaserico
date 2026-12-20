@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+  body {
+    @apply bg-brand-black text-brand-white font-sans;
+  }
+  ::selection {
+    @apply bg-gold text-brand-black;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3 bg-gold text-brand-black font-semibold tracking-wider uppercase text-sm hover:bg-gold-light transition-colors duration-300;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-3 border border-gold text-gold font-semibold tracking-wider uppercase text-sm hover:bg-gold hover:text-brand-black transition-colors duration-300;
+  }
+  .section-title {
+    @apply font-display text-4xl md:text-5xl lg:text-6xl tracking-widest uppercase;
+  }
+  .product-card {
+    @apply group relative overflow-hidden bg-brand-gray;
+  }
+  .product-card img {
+    @apply w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105;
+  }
+}

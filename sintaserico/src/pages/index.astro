@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getFeaturedProducts } from '../data/products';
+
+const featured = getFeaturedProducts();
+---
+
+<BaseLayout title="Sinta-se Rico | Riqueza – Streetwear Premium Angolano">
+  <Header slot="header" />
+
+  <!-- Hero -->
+  <section class="relative min-h-[85vh] flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img 
+        src="/images/products-page-heading.png" 
+        alt="Sinta-se Rico lifestyle" 
+        class="w-full h-full object-cover opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/60 to-transparent"></div>
+    </div>
+    
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <p class="font-elegant text-gold text-xl md:text-2xl italic mb-4 tracking-wide">
+        Sinta-se rico.
+      </p>
+      <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-widest uppercase leading-none mb-6">
+        Riqueza
+      </h1>
+      <p class="text-white/70 text-base md:text-lg max-w-xl mx-auto mb-10">
+        Streetwear premium feito para quem vive a ambição. Marca angolana. Atitude global.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/loja" class="btn-primary">Ver Coleção</a>
+        <a href="/categoria/homens" class="btn-outline">Homens</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <div class="flex items-end justify-between mb-10">
+      <div>
+        <p class="text-gold text-sm tracking-widest uppercase mb-2">Destaques</p>
+        <h2 class="section-title">Peças Essenciais</h2>
+      </div>
+      <a href="/loja" class="hidden sm:inline text-sm tracking-wider uppercase hover:text-gold transition">
+        Ver tudo →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+      {featured.map((p) => (
+        <ProductCard product={p} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Categories Banner -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-0">
+    <a href="/categoria/homens" class="relative group h-72 md:h-96 overflow-hidden">
+      <img src="/images/men-14.png" alt="Homens" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition flex items-end p-6">
+        <div>
+          <h3 class="font-display text-3xl tracking-widest uppercase">Homens</h3>
+          <p class="text-sm text-white/70 mt-1">T-shirts · Hoodies · Joggers</p>
+        </div>
+      </div>
+    </a>
+    <a href="/categoria/mulheres" class="relative group h-72 md:h-96 overflow-hidden">
+      <img src="/images/women-12.png" alt="Mulheres" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition flex items-end p-6">
+        <div>
+          <h3 class="font-display text-3xl tracking-widest uppercase">Mulheres</h3>
+          <p class="text-sm text-white/70 mt-1">Tops · Leggings · Hoodies</p>
+        </div>
+      </div>
+    </a>
+    <a href="/categoria/acessorios" class="relative group h-72 md:h-96 overflow-hidden">
+      <img src="/images/accessories-01.jpeg" alt="Acessórios" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition flex items-end p-6">
+        <div>
+          <h3 class="font-display text-3xl tracking-widest uppercase">Acessórios</h3>
+          <p class="text-sm text-white/70 mt-1">Joias · Canecas · Mais</p>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Brand Statement -->
+  <section class="max-w-3xl mx-auto px-4 py-20 md:py-28 text-center">
+    <p class="font-elegant text-2xl md:text-3xl text-gold italic mb-6">
+      “Sinta-se rico.”
+    </p>
+    <p class="text-white/60 leading-relaxed">
+      Mais do que roupa. Uma declaração. Riqueza nasceu em Angola para celebrar a ambição, a confiança e o estilo de quem decide o seu próprio destino.
+    </p>
+    <a href="/sobre" class="inline-block mt-8 text-sm tracking-widest uppercase border-b border-gold pb-1 hover:text-gold transition">
+      A nossa história
+    </a>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

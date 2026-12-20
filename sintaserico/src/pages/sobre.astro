@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Sobre | Sinta-se Rico">
+  <Header slot="header" />
+
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <p class="text-gold text-sm tracking-widest uppercase mb-4">A Marca</p>
+    <h1 class="section-title mb-8">Sinta-se Rico</h1>
+
+    <div class="space-y-6 text-white/70 leading-relaxed">
+      <p>
+        Riqueza nasceu em Angola com uma missão clara: criar streetwear premium que representa a ambição, a confiança e a identidade de uma nova geração.
+      </p>
+      <p>
+        O logótipo da cabra não é acidental. Representa determinação, equilíbrio em terreno difícil e a capacidade de subir sempre mais alto. “Sinta-se rico” não é só sobre dinheiro — é sobre mindset, presença e orgulho de quem se veste.
+      </p>
+      <p>
+        Cada peça é desenhada para durar e para marcar. Qualidade de material, cortes modernos e tipografia forte. Feito para quem não precisa de pedir licença para brilhar.
+      </p>
+      <p class="font-elegant text-xl text-gold italic pt-4">
+        Sinta-se rico. Vista-se como tal.
+      </p>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+const pathname = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-brand-black/95 backdrop-blur border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 shrink-0">
+        <img src="/white-logo.png" alt="Sinta-se Rico" class="h-8 md:h-10 w-auto" />
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wider uppercase">
+        <a href="/" class={`hover:text-gold transition ${pathname === '/' ? 'text-gold' : ''}`}>Início</a>
+        <a href="/loja" class={`hover:text-gold transition ${pathname.startsWith('/loja') || pathname.startsWith('/produto') || pathname.startsWith('/categoria') ? 'text-gold' : ''}`}>Loja</a>
+        <a href="/categoria/homens" class="hover:text-gold transition">Homens</a>
+        <a href="/categoria/mulheres" class="hover:text-gold transition">Mulheres</a>
+        <a href="/categoria/acessorios" class="hover:text-gold transition">Acessórios</a>
+        <a href="/sobre" class={`hover:text-gold transition ${pathname === '/sobre' ? 'text-gold' : ''}`}>Sobre</a>
+      </nav>
+
+      <!-- Cart + Mobile menu button -->
+      <div class="flex items-center gap-4">
+        <a href="/carrinho" class="relative p-2 hover:text-gold transition" aria-label="Carrinho">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span data-cart-count class="absolute -top-1 -right-1 bg-gold text-brand-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+        </a>
+
+        <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-brand-black">
+    <nav class="flex flex-col px-4 py-4 gap-4 text-sm font-medium tracking-wider uppercase">
+      <a href="/" class="py-2 hover:text-gold">Início</a>
+      <a href="/loja" class="py-2 hover:text-gold">Loja</a>
+      <a href="/categoria/homens" class="py-2 hover:text-gold">Homens</a>
+      <a href="/categoria/mulheres" class="py-2 hover:text-gold">Mulheres</a>
+      <a href="/categoria/acessorios" class="py-2 hover:text-gold">Acessórios</a>
+      <a href="/sobre" class="py-2 hover:text-gold">Sobre</a>
+      <a href="/contacto" class="py-2 hover:text-gold">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+  });
+</script>

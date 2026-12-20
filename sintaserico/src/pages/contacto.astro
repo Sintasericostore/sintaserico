@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Contacto | Sinta-se Rico">
+  <Header slot="header" />
+
+  <section class="max-w-2xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+    <p class="text-gold text-sm tracking-widest uppercase mb-4">Fale Connosco</p>
+    <h1 class="section-title mb-8">Contacto</h1>
+
+    <div class="space-y-6 text-white/70">
+      <p>
+        Tem dúvidas sobre tamanhos, encomendas ou parcerias? Envie mensagem.
+      </p>
+
+      <div class="space-y-3 text-sm">
+        <p><span class="text-white/40">WhatsApp:</span> +244 900 000 000</p>
+        <p><span class="text-white/40">Email:</span> hola@sintaserico.ao</p>
+        <p><span class="text-white/40">Localização:</span> Luanda, Angola</p>
+      </div>
+
+      <a 
+        href="https://wa.me/244900000000" 
+        target="_blank" 
+        rel="noopener"
+        class="btn-primary inline-flex mt-6"
+      >
+        Abrir WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

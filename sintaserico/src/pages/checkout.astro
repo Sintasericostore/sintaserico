@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Checkout | Sinta-se Rico">
+  <Header slot="header" />
+
+  <section class="max-w-2xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+    <h1 class="section-title mb-8">Finalizar Encomenda</h1>
+
+    <div id="checkout-empty" class="hidden text-center py-12">
+      <p class="text-white/50 mb-6">Carrinho vazio.</p>
+      <a href="/loja" class="btn-primary">Ir à Loja</a>
+    </div>
+
+    <div id="checkout-form" class="hidden space-y-8">
+      <!-- Order summary -->
+      <div>
+        <h2 class="text-sm tracking-widest uppercase text-gold mb-4">Resumo da Encomenda</h2>
+        <div id="order-items" class="space-y-3 text-sm mb-4"></div>
+        <p class="text-lg">Total: <span id="order-total" class="text-gold font-semibold"></span></p>
+      </div>
+
+      <!-- Customer info -->
+      <div class="space-y-4">
+        <h2 class="text-sm tracking-widest uppercase text-gold">Os seus dados</h2>
+        <input id="customer-name" type="text" placeholder="Nome completo" class="w-full bg-brand-gray border border-white/20 px-4 py-3 text-sm focus:border-gold outline-none" required />
+        <input id="customer-phone" type="tel" placeholder="WhatsApp / Telefone" class="w-full bg-brand-gray border border-white/20 px-4 py-3 text-sm focus:border-gold outline-none" required />
+        <input id="customer-city" type="text" placeholder="Cidade / Município" class="w-full bg-brand-gray border border-white/20 px-4 py-3 text-sm focus:border-gold outline-none" />
+        <textarea id="customer-notes" placeholder="Notas (opcional)" rows="3" class="w-full bg-brand-gray border border-white/20 px-4 py-3 text-sm focus:border-gold outline-none resize-none"></textarea>
+      </div>
+
+      <button id="whatsapp-order" class="btn-primary w-full">
+        Enviar Encomenda via WhatsApp
+      </button>
+
+      <p class="text-xs text-white/40 text-center">
+        Será redirecionado para o WhatsApp com a mensagem da encomenda pronta a enviar. Pagamento e entrega combinados diretamente.
+      </p>
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+
+  <script>
+    function formatPrice(aoa) {
+      return new Intl.NumberFormat('pt-AO', { style: 'currency', currency: 'AOA', minimumFractionDigits: 0 }).format(aoa);
+    }
+
+    function init() {
+      const cart = JSON.parse(localStorage.getItem('ssr-cart') || '[]');
+      const emptyEl = document.getElementById('checkout-empty');
+      const formEl = document.getElementById('checkout-form');
+
+      if (!cart.length) {
+        emptyEl?.classList.remove('hidden');
+        return;
+      }
+
+      formEl?.classList.remove('hidden');
+
+      let total = 0;
+      const itemsHtml = cart.map(item => {
+        total += item.price * item.qty;
+        return `<div class="flex justify-between"><span>${item.qty}× ${item.name} (${item.size}/${item.color})</span><span>${formatPrice(item.price * item.qty)}</span></div>`;
+      }).join('');
+      document.getElementById('order-items')!.innerHTML = itemsHtml;
+      document.getElementById('order-total')!.textContent = formatPrice(total);
+
+      document.getElementById('whatsapp-order')?.addEventListener('click', () => {
+        const name = (document.getElementById('customer-name') as HTMLInputElement).value.trim();
+        const phone = (document.getElementById('customer-phone') as HTMLInputElement).value.trim();
+        const city = (document.getElementById('customer-city') as HTMLInputElement).value.trim();
+        const notes = (document.getElementById('customer-notes') as HTMLTextAreaElement).value.trim();
+
+        if (!name || !phone) {
+          alert('Por favor preencha o nome e o telefone.');
+          return;
+        }
+
+        let message = `*Nova Encomenda – Sinta-se Rico*%0A%0A`;
+        message += `*Cliente:* ${name}%0A`;
+        message += `*Telefone:* ${phone}%0A`;
+        if (city) message += `*Cidade:* ${city}%0A`;
+        message += `%0A*Itens:*%0A`;
+        cart.forEach(item => {
+          message += `• ${item.qty}× ${item.name} (${item.size}, ${item.color}) – ${formatPrice(item.price * item.qty)}%0A`;
+        });
+        message += `%0A*Total: ${formatPrice(total)}*%0A`;
+        if (notes) message += `%0ANotas: ${notes}`;
+
+        // Replace with real WhatsApp number later
+        const waNumber = '244900000000';
+        window.open(`https://wa.me/${waNumber}?text=${message}`, '_blank');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</BaseLayout>

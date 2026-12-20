@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = 'Sinta-se Rico | Riqueza – Compras Online', 
+  description = 'Marca angolana de streetwear premium. Sinta-se rico. Vista-se com atitude.' 
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{title}</title>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <slot name="header" />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+    
+    <script is:inline>
+      // Simple cart badge updater
+      function updateCartBadge() {
+        try {
+          const cart = JSON.parse(localStorage.getItem('ssr-cart') || '[]');
+          const count = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+          document.querySelectorAll('[data-cart-count]').forEach(el => {
+            el.textContent = count > 0 ? count : '';
+            el.classList.toggle('hidden', count === 0);
+          });
+        } catch (e) {}
+      }
+      document.addEventListener('DOMContentLoaded', updateCartBadge);
+      window.addEventListener('storage', updateCartBadge);
+      // Custom event for same-tab updates
+      window.addEventListener('cart-updated', updateCartBadge);
+    </script>
+  </body>
+</html>

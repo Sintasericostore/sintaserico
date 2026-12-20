@@ -1,0 +1,27 @@
+---
+import { formatPrice, type Product } from '../data/products';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const img = product.images[0] || '/images/men-01.png';
+---
+
+<a href={`/produto/${product.slug}`} class="product-card block">
+  <div class="relative overflow-hidden">
+    <img src={img} alt={product.name} loading="lazy" />
+    {product.tag && (
+      <span class="absolute top-3 left-3 bg-gold text-brand-black text-xs font-bold px-2 py-1 uppercase tracking-wider">
+        {product.tag}
+      </span>
+    )}
+  </div>
+  <div class="p-4">
+    <h3 class="font-medium text-sm tracking-wide uppercase mb-1 group-hover:text-gold transition">
+      {product.name}
+    </h3>
+    <p class="text-gold font-semibold">{formatPrice(product.price)}</p>
+  </div>
+</a>

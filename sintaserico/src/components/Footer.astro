@@ -1,0 +1,43 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-brand-gray border-t border-white/10 mt-auto">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+      <!-- Brand -->
+      <div>
+        <img src="/white-logo.png" alt="Sinta-se Rico" class="h-10 mb-4" />
+        <p class="text-white/60 text-sm leading-relaxed max-w-xs">
+          Marca angolana de streetwear premium. Vista-se com a atitude de quem já chegou.
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div>
+        <h4 class="font-display text-lg tracking-widest uppercase mb-4 text-gold">Navegação</h4>
+        <ul class="space-y-2 text-sm text-white/70">
+          <li><a href="/loja" class="hover:text-gold transition">Loja</a></li>
+          <li><a href="/categoria/homens" class="hover:text-gold transition">Homens</a></li>
+          <li><a href="/categoria/mulheres" class="hover:text-gold transition">Mulheres</a></li>
+          <li><a href="/categoria/acessorios" class="hover:text-gold transition">Acessórios</a></li>
+          <li><a href="/sobre" class="hover:text-gold transition">Sobre</a></li>
+          <li><a href="/contacto" class="hover:text-gold transition">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-display text-lg tracking-widest uppercase mb-4 text-gold">Contacto</h4>
+        <p class="text-white/60 text-sm mb-2">Luanda, Angola</p>
+        <p class="text-white/60 text-sm mb-4">WhatsApp: +244 900 000 000</p>
+        <a href="/contacto" class="btn-outline text-xs px-6 py-2">Fale Connosco</a>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+      <p>© {year} Sinta-se Rico / Riqueza. Todos os direitos reservados.</p>
+      <p class="tracking-widest uppercase">Sinta-se rico.</p>
+    </div>
+  </div>
+</footer>

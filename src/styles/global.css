@@ -27,7 +27,7 @@
     @apply font-display text-4xl md:text-5xl lg:text-6xl tracking-widest uppercase;
   }
   .product-card {
-    @apply group relative overflow-hidden bg-brand-gray;
+    @apply relative overflow-hidden bg-brand-gray;
   }
   .product-card img {
     @apply w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105;

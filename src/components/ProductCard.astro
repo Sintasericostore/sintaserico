@@ -9,7 +9,7 @@ const { product } = Astro.props;
 const img = product.images[0] || '/images/men-01.png';
 ---
 
-<a href={`/produto/${product.slug}`} class="product-card block">
+<a href={`/produto/${product.slug}`} class="product-card group block">
   <div class="relative overflow-hidden">
     <img src={img} alt={product.name} loading="lazy" />
     {product.tag && (

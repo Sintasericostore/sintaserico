@@ -9,7 +9,7 @@
     @apply scroll-smooth antialiased;
   }
   body {
-    @apply bg-brand-black text-brand-white font-sans;
+    @apply bg-brand-white text-brand-black font-sans;
   }
   ::selection {
     @apply bg-gold text-brand-black;
@@ -21,13 +21,13 @@
     @apply inline-flex items-center justify-center px-8 py-3 bg-gold text-brand-black font-semibold tracking-wider uppercase text-sm hover:bg-gold-light transition-colors duration-300;
   }
   .btn-outline {
-    @apply inline-flex items-center justify-center px-8 py-3 border border-gold text-gold font-semibold tracking-wider uppercase text-sm hover:bg-gold hover:text-brand-black transition-colors duration-300;
+    @apply inline-flex items-center justify-center px-8 py-3 border border-brand-black text-brand-black font-semibold tracking-wider uppercase text-sm hover:bg-brand-black hover:text-brand-white transition-colors duration-300;
   }
   .section-title {
-    @apply font-display text-4xl md:text-5xl lg:text-6xl tracking-widest uppercase;
+    @apply font-display text-4xl md:text-5xl lg:text-6xl tracking-widest uppercase text-brand-black;
   }
   .product-card {
-    @apply relative overflow-hidden bg-brand-gray;
+    @apply relative overflow-hidden bg-white border border-black/5;
   }
   .product-card img {
     @apply w-full aspect-[3/4] object-cover transition-transform duration-500 group-hover:scale-105;

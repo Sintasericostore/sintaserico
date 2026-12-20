@@ -34,14 +34,14 @@ const title = titles[slug || ''] || 'Categoria';
     </div>
 
     <div class="flex flex-wrap gap-3 mb-10 text-sm">
-      <a href="/loja" class="px-4 py-2 border border-white/20 hover:border-gold hover:text-gold transition tracking-wider uppercase">Todos</a>
-      <a href="/categoria/homens" class={`px-4 py-2 tracking-wider uppercase ${slug === 'homens' ? 'bg-gold text-brand-black' : 'border border-white/20 hover:border-gold hover:text-gold transition'}`}>Homens</a>
-      <a href="/categoria/mulheres" class={`px-4 py-2 tracking-wider uppercase ${slug === 'mulheres' ? 'bg-gold text-brand-black' : 'border border-white/20 hover:border-gold hover:text-gold transition'}`}>Mulheres</a>
-      <a href="/categoria/acessorios" class={`px-4 py-2 tracking-wider uppercase ${slug === 'acessorios' ? 'bg-gold text-brand-black' : 'border border-white/20 hover:border-gold hover:text-gold transition'}`}>Acessórios</a>
+      <a href="/loja" class="px-4 py-2 border border-black/20 hover:border-gold hover:text-gold transition tracking-wider uppercase">Todos</a>
+      <a href="/categoria/homens" class={`px-4 py-2 tracking-wider uppercase ${slug === 'homens' ? 'bg-gold text-brand-black' : 'border border-black/20 hover:border-gold hover:text-gold transition'}`}>Homens</a>
+      <a href="/categoria/mulheres" class={`px-4 py-2 tracking-wider uppercase ${slug === 'mulheres' ? 'bg-gold text-brand-black' : 'border border-black/20 hover:border-gold hover:text-gold transition'}`}>Mulheres</a>
+      <a href="/categoria/acessorios" class={`px-4 py-2 tracking-wider uppercase ${slug === 'acessorios' ? 'bg-gold text-brand-black' : 'border border-black/20 hover:border-gold hover:text-gold transition'}`}>Acessórios</a>
     </div>
 
     {categoryProducts.length === 0 ? (
-      <p class="text-white/50">Nenhum produto encontrado nesta categoria.</p>
+      <p class="text-black/50">Nenhum produto encontrado nesta categoria.</p>
     ) : (
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
         {categoryProducts.map((p) => (

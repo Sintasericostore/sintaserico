@@ -17,24 +17,24 @@ const featured = getFeaturedProducts();
       <img 
         src="/images/products-page-heading.png" 
         alt="Sinta-se Rico lifestyle" 
-        class="w-full h-full object-cover opacity-40"
+        class="w-full h-full object-cover"
       />
-      <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/60 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20"></div>
     </div>
     
-    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto text-white">
       <p class="font-elegant text-gold text-xl md:text-2xl italic mb-4 tracking-wide">
         Sinta-se rico.
       </p>
       <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-widest uppercase leading-none mb-6">
         Riqueza
       </h1>
-      <p class="text-white/70 text-base md:text-lg max-w-xl mx-auto mb-10">
+      <p class="text-white/80 text-base md:text-lg max-w-xl mx-auto mb-10">
         Streetwear premium feito para quem vive a ambição. Marca angolana. Atitude global.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="/loja" class="btn-primary">Ver Coleção</a>
-        <a href="/categoria/homens" class="btn-outline">Homens</a>
+        <a href="/categoria/homens" class="inline-flex items-center justify-center px-8 py-3 border border-white text-white font-semibold tracking-wider uppercase text-sm hover:bg-white hover:text-brand-black transition-colors duration-300">Homens</a>
       </div>
     </div>
   </section>
@@ -46,7 +46,7 @@ const featured = getFeaturedProducts();
         <p class="text-gold text-sm tracking-widest uppercase mb-2">Destaques</p>
         <h2 class="section-title">Peças Essenciais</h2>
       </div>
-      <a href="/loja" class="hidden sm:inline text-sm tracking-wider uppercase hover:text-gold transition">
+      <a href="/loja" class="hidden sm:inline text-sm tracking-wider uppercase text-black/60 hover:text-gold transition">
         Ver tudo →
       </a>
     </div>
@@ -63,7 +63,7 @@ const featured = getFeaturedProducts();
     <a href="/categoria/homens" class="relative group h-72 md:h-96 overflow-hidden">
       <img src="/images/men-14.png" alt="Homens" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
       <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition flex items-end p-6">
-        <div>
+        <div class="text-white">
           <h3 class="font-display text-3xl tracking-widest uppercase">Homens</h3>
           <p class="text-sm text-white/70 mt-1">T-shirts · Hoodies · Joggers</p>
         </div>
@@ -72,7 +72,7 @@ const featured = getFeaturedProducts();
     <a href="/categoria/mulheres" class="relative group h-72 md:h-96 overflow-hidden">
       <img src="/images/women-12.png" alt="Mulheres" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
       <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition flex items-end p-6">
-        <div>
+        <div class="text-white">
           <h3 class="font-display text-3xl tracking-widest uppercase">Mulheres</h3>
           <p class="text-sm text-white/70 mt-1">Tops · Leggings · Hoodies</p>
         </div>
@@ -81,7 +81,7 @@ const featured = getFeaturedProducts();
     <a href="/categoria/acessorios" class="relative group h-72 md:h-96 overflow-hidden">
       <img src="/images/accessories-01.jpeg" alt="Acessórios" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
       <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition flex items-end p-6">
-        <div>
+        <div class="text-white">
           <h3 class="font-display text-3xl tracking-widest uppercase">Acessórios</h3>
           <p class="text-sm text-white/70 mt-1">Joias · Canecas · Mais</p>
         </div>
@@ -94,7 +94,7 @@ const featured = getFeaturedProducts();
     <p class="font-elegant text-2xl md:text-3xl text-gold italic mb-6">
       “Sinta-se rico.”
     </p>
-    <p class="text-white/60 leading-relaxed">
+    <p class="text-black/60 leading-relaxed">
       Mais do que roupa. Uma declaração. Riqueza nasceu em Angola para celebrar a ambição, a confiança e o estilo de quem decide o seu próprio destino.
     </p>
     <a href="/sobre" class="inline-block mt-8 text-sm tracking-widest uppercase border-b border-gold pb-1 hover:text-gold transition">

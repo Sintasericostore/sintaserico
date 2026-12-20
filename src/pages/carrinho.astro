@@ -11,16 +11,16 @@ import Footer from '../components/Footer.astro';
     <h1 class="section-title mb-10">Carrinho</h1>
 
     <div id="cart-empty" class="hidden text-center py-16">
-      <p class="text-white/50 mb-6">O seu carrinho está vazio.</p>
+      <p class="text-black/50 mb-6">O seu carrinho está vazio.</p>
       <a href="/loja" class="btn-primary">Continuar a comprar</a>
     </div>
 
     <div id="cart-content" class="hidden">
       <div id="cart-items" class="space-y-6 mb-10"></div>
 
-      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
+      <div class="border-t border-black/10 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
         <div>
-          <p class="text-sm text-white/50">Total</p>
+          <p class="text-sm text-black/50">Total</p>
           <p id="cart-total" class="text-2xl text-gold font-semibold">0 Kz</p>
         </div>
         <a href="/checkout" class="btn-primary">Finalizar Encomenda</a>
@@ -55,19 +55,19 @@ import Footer from '../components/Footer.astro';
       itemsEl!.innerHTML = cart.map((item, index) => {
         total += item.price * item.qty;
         return `
-          <div class="flex gap-4 items-start border-b border-white/10 pb-6">
-            <a href="/produto/${item.slug}" class="w-24 h-28 shrink-0 overflow-hidden bg-brand-gray">
+          <div class="flex gap-4 items-start border-b border-black/10 pb-6">
+            <a href="/produto/${item.slug}" class="w-24 h-28 shrink-0 overflow-hidden bg-black/5">
               <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" />
             </a>
             <div class="flex-1 min-w-0">
               <a href="/produto/${item.slug}" class="font-medium uppercase tracking-wide text-sm hover:text-gold transition">${item.name}</a>
-              <p class="text-white/50 text-xs mt-1">${item.size} · ${item.color}</p>
+              <p class="text-black/50 text-xs mt-1">${item.size} · ${item.color}</p>
               <p class="text-gold text-sm mt-2">${formatPrice(item.price)}</p>
               <div class="flex items-center gap-3 mt-3">
-                <button data-action="dec" data-index="${index}" class="w-8 h-8 border border-white/30 hover:border-gold text-sm">−</button>
+                <button data-action="dec" data-index="${index}" class="w-8 h-8 border border-black/20 hover:border-gold text-sm">−</button>
                 <span class="text-sm w-6 text-center">${item.qty}</span>
-                <button data-action="inc" data-index="${index}" class="w-8 h-8 border border-white/30 hover:border-gold text-sm">+</button>
-                <button data-action="remove" data-index="${index}" class="ml-4 text-xs text-white/40 hover:text-red-400 underline">Remover</button>
+                <button data-action="inc" data-index="${index}" class="w-8 h-8 border border-black/20 hover:border-gold text-sm">+</button>
+                <button data-action="remove" data-index="${index}" class="ml-4 text-xs text-black/40 hover:text-red-500 underline">Remover</button>
               </div>
             </div>
           </div>

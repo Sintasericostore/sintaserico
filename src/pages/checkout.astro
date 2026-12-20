@@ -11,7 +11,7 @@ import Footer from '../components/Footer.astro';
     <h1 class="section-title mb-8">Finalizar Encomenda</h1>
 
     <div id="checkout-empty" class="hidden text-center py-12">
-      <p class="text-white/50 mb-6">Carrinho vazio.</p>
+      <p class="text-black/50 mb-6">Carrinho vazio.</p>
       <a href="/loja" class="btn-primary">Ir à Loja</a>
     </div>
 
@@ -26,17 +26,17 @@ import Footer from '../components/Footer.astro';
       <!-- Customer info -->
       <div class="space-y-4">
         <h2 class="text-sm tracking-widest uppercase text-gold">Os seus dados</h2>
-        <input id="customer-name" type="text" placeholder="Nome completo" class="w-full bg-brand-gray border border-white/20 px-4 py-3 text-sm focus:border-gold outline-none" required />
-        <input id="customer-phone" type="tel" placeholder="WhatsApp / Telefone" class="w-full bg-brand-gray border border-white/20 px-4 py-3 text-sm focus:border-gold outline-none" required />
-        <input id="customer-city" type="text" placeholder="Cidade / Município" class="w-full bg-brand-gray border border-white/20 px-4 py-3 text-sm focus:border-gold outline-none" />
-        <textarea id="customer-notes" placeholder="Notas (opcional)" rows="3" class="w-full bg-brand-gray border border-white/20 px-4 py-3 text-sm focus:border-gold outline-none resize-none"></textarea>
+        <input id="customer-name" type="text" placeholder="Nome completo" class="w-full bg-white border border-black/15 px-4 py-3 text-sm focus:border-gold outline-none" required />
+        <input id="customer-phone" type="tel" placeholder="WhatsApp / Telefone" class="w-full bg-white border border-black/15 px-4 py-3 text-sm focus:border-gold outline-none" required />
+        <input id="customer-city" type="text" placeholder="Cidade / Município" class="w-full bg-white border border-black/15 px-4 py-3 text-sm focus:border-gold outline-none" />
+        <textarea id="customer-notes" placeholder="Notas (opcional)" rows="3" class="w-full bg-white border border-black/15 px-4 py-3 text-sm focus:border-gold outline-none resize-none"></textarea>
       </div>
 
       <button id="whatsapp-order" class="btn-primary w-full">
         Enviar Encomenda via WhatsApp
       </button>
 
-      <p class="text-xs text-white/40 text-center">
+      <p class="text-xs text-black/40 text-center">
         Será redirecionado para o WhatsApp com a mensagem da encomenda pronta a enviar. Pagamento e entrega combinados diretamente.
       </p>
     </div>
